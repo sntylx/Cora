@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi niña</title>
+    <!-- Fuente Lobster Two para el mensaje -->
+    <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos generales para el fondo negro */
+        body {
+            background-color: black;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center; 
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+            perspective: 1000px; 
+        }
+
+        /* Contenedor principal dividido en dos columnas */
+        #main-container {
+            display: flex;
+            flex-direction: row; 
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1100px; 
+            gap: 20px;
+        }
+
+        /* ---------------------------------------------------
+           ESTILOS DEL MENSAJE (IZQUIERDA)
+           --------------------------------------------------- */
+        #message-container {
+            color: #ffff00;
+            font-family: 'Lobster Two', cursive;
+            font-size: clamp(22px, 3vw, 32px); 
+            line-height: 1.5;
+            text-align: center;
+            width: 50%; 
+            z-index: 10;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.9);
+        }
+
+        /* ---------------------------------------------------
+           CORAZÓN ANIMADO (DERECHA)
+           --------------------------------------------------- */
+        #ui {
+            position: relative;
+            width: 50%; 
+            height: 450px; 
+            transform-style: preserve-3d;
+            transform: translateY(-40px); 
+        }
+
+        #ui .love_word {
+            color: #ea80b0; 
+            font-size: 1.4rem; 
+            font-weight: bold; 
+            font-family: monospace;
+            white-space: nowrap;
+            position: absolute; 
+            transform: translateY(-100%) rotateZ(-30deg);
+            text-shadow: 0 0 10px #fff; 
+            letter-spacing: 2px;
+        }
+
+        #ui .love_horizontal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-style: preserve-3d;
+            /* ANIMACIÓN: 60 segundos (60000ms) */
+            animation: horizontal 60000ms infinite linear;
+        }
+
+        /* Adaptación para pantallas de celular (Verticales) */
+        @media (max-width: 768px) {
+            #main-container {
+                flex-direction: column; 
+                text-align: center;
+            }
+            #message-container, #ui {
+                width: 100%; 
+            }
+            #message-container {
+                font-size: clamp(20px, 5vw, 26px);
+                margin-bottom: 30px;
+            }
+            #ui {
+                height: 350px;
+                transform: translateY(-20px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="main-container">
+        
+        <!-- Mensaje de apoyo (Izquierda) -->
+        <div id="message-container">
+            <p>Gracias por estar conmigo mi niña, recuerda que todo pasa, para bien o para mal, eres la mejor noviecita pro del mundo, no quiero ni necesito a nadie más que tú, muchas gracias por todo mi amor, confío en que podremos mejorar los dos como personas y por ende, mejorar nuestra relación,<br><br>TE AMO MUCHO ANGELINE ❤️</p>
+        </div>
+
+        <!-- Corazón 3D animado (Derecha) -->
+        <div id="ui"></div>
+
+    </div>
+
+    <script>
+        // 1. GENERADOR DEL CAMINO DEL CORAZÓN (EL LISTÓN 3D)
+        const style = document.createElement('style');
+        let keyframes = "@keyframes horizontal {\n";
+        
+        for (let i = 0; i <= 100; i++) {
+            let t = (i / 100) * Math.PI * 2;
+            
+            let x = 16 * Math.pow(Math.sin(t), 3);
+            let y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+            
+            // Volvemos a la fórmula original para que mire a la derecha
+            let z = Math.sin(t) * 60; 
+            
+            let scale = 11; 
+            
+            keyframes += `${i}% { transform: translate3d(${x * scale}px, ${y * scale}px, ${z}px); }\n`;
+        }
+        keyframes += "}";
+        style.innerHTML = keyframes;
+        document.head.appendChild(style);
+
+        // 2. INYECTOR DE PALABRAS
+        const container = document.getElementById('ui');
+        
+        // 150 palabras exactas
+        const cantidadDePalabras = 150; 
+        
+        // El retraso se ajusta a la velocidad de 60 segundos
+        const retrasoPorPalabra = 60000 / cantidadDePalabras; 
+
+        for (let i = 0; i < cantidadDePalabras; i++) {
+            const wrapper = document.createElement('div');
+            wrapper.classList.add('love_horizontal');
+            
+            wrapper.style.animationDelay = `-${i * retrasoPorPalabra}ms`;
+
+            const word = document.createElement('div');
+            word.classList.add('love_word');
+            word.innerText = 'I love you'; 
+
+            wrapper.appendChild(word);
+            container.appendChild(wrapper);
+        }
+    </script>
+</body>
+</html>
